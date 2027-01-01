@@ -1,5 +1,5 @@
 // Réseau d'abord (pour recevoir les mises à jour), cache si pas de connexion.
-const C = "plant-5f594239";
+const C = "plant-cf15c778";
 const F = ["./","index.html","app.enc","icon-180.png","icon-192.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(F)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("plant-") && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
